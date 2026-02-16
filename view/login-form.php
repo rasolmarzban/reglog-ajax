@@ -12,7 +12,7 @@
     <div id="reset-password-container" style="display:none;">
         <!-- <h3>Reset password</h3> -->
         <form id="reglog-reset-password-form">
-            <input type="text" name="reset_username" placeholder="Username or mobile phone" required><br><br>
+            <input type="text" name="reset_username" placeholder="Email or mobile phone" required><br><br>
             <input type="password" name="new_password" placeholder="New password" required minlength="6"><br><br>
             <input type="password" name="confirm_password" placeholder="Confirm new password" required minlength="6"><br><br>
             <button type="submit">Reset password</button>

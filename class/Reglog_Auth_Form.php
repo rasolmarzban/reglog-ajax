@@ -231,9 +231,12 @@ class Reglog_Auth_Form
             if (!empty($users)) {
                 $user = $users[0];
             }
+        } else if (is_email($username_or_phone)) {
+            // If it's an email
+            $user = get_user_by('email', $username_or_phone);
         } else {
-            // If it's a username
-            $user = get_user_by('login', $username_or_phone);
+            wp_send_json_error(array('message' => 'Please enter a valid email address or phone number'));
+            return;
         }
 
         if (!$user) {
