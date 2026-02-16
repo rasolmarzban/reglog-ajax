@@ -1,0 +1,190 @@
+#reglog-login-form input {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 14px;
+    transition: border-color 0.3s;
+    text-align: right;
+    font-family: 'YekanBakh','roboto';
+    font-weight: 500;
+}
+#reglog-login-form{
+    text-align: center;
+}
+
+#reglog-login-form input {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 14px;
+    transition: border-color 0.3s;
+    text-align: left;
+}
+
+#reglog-login-form input:focus {
+    border-color: #4a90e2;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2);
+}
+
+#reglog-login-form button {
+    width: 50%;
+    background-color: #4a90e2;
+    color: white;
+    padding: 8px 20px 8px 20px;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-family: 'YekanBakh','roboto';
+    font-weight: 600;
+}
+
+#reglog-login-form button:hover {
+    background-color: #3a7bc8;
+}
+
+#reglog-login-form input::placeholder {
+    color: #999;
+}
+
+#reglog-login-form p {
+    margin-top:10px;
+}
+
+#reglog-login-form a{
+    text-decoration:none;
+    color: #ff6f00;
+    font: size 14px !important;
+    font-weight: 500;
+    font-family: 'YekanBakh', 'roboto';
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    #reglog-login-container {
+        padding: 15px;
+    }
+    
+    #reglog-login-form input,
+    #reglog-login-form button {
+        padding: 10px 12px;
+    }
+}
+
+
+
+#reglog-register-form{
+    text-align: center;
+}
+
+#reglog-register-form input {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 14px;
+    transition: border-color 0.3s;
+    text-align: left;
+    font-family: 'YekanBakh','roboto';
+    font-weight: 500;
+}
+
+#reglog-register-form input:focus {
+    border-color: #4a90e2;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2);
+}
+
+#reglog-register-form button {
+    width: 50%;
+    background-color: #4a90e2;
+    color: white;
+    padding: 8px 20px 8px 20px;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-family: 'YekanBakh','roboto';
+    font-weight: 600;
+}
+
+#reglog-register-form button:hover {
+    background-color: #3a7bc8;
+}
+
+#reglog-register-form input::placeholder {
+    color: #999;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    #reglog-register-container {
+        padding: 15px;
+    }
+    
+    #reglog-register-form input,
+    #reglog-register-form button {
+        padding: 10px 12px;
+    }
+}
+
+
+
+#reglog-reset-password-form{
+    text-align: center;
+}
+
+#reglog-reset-password-form input {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 14px;
+    transition: border-color 0.3s;
+    text-align: left;
+    font-family: 'YekanBakh','roboto';
+    font-weight: 500;
+}
+
+#reglog-reset-password-form input:focus {
+    border-color: #4a90e2;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2);
+}
+
+#reglog-reset-password-form button {
+    width: 50%;
+    background-color: #4a90e2;
+    color: white;
+    padding: 8px 20px 8px 20px;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-family: 'YekanBakh','roboto';
+    font-weight: 600;
+}
+
+#reglog-reset-password-form button:hover {
+    background-color: #3a7bc8;
+}
+
+#reglog-reset-password-form input::placeholder {
+    color: #999;
+}
+
+#reglog-reset-password-form p {
+    margin-top:10px;
+}
+
+#reglog-reset-password-form a{
+    text-decoration:none;
+    color: #ff6f00;
+    font: size 14px !important;
+    font-weight: 500;
+    font-family: 'YekanBakh', 'roboto';
+  
+  
+}
