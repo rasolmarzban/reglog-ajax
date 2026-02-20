@@ -5,6 +5,9 @@
         <input type="text" name="login_email_phone" placeholder="Email or mobile phone" required><br><br>
         <input type="password" name="login_password" placeholder="Password" required><br><br>
         <button type="submit">Log in</button>
+        <?php if ( class_exists('Reglog_Google_Auth') && Reglog_Google_Auth::is_enabled() ) : ?>
+            <?php echo Reglog_Google_Auth::render_login_button(); ?>
+        <?php endif; ?>
         <p><a href="#" id="reset-password-link">Reset password</a></p>
     </form>
 

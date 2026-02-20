@@ -18,3 +18,5 @@ define('REGLOG_ASSETS_URL', trailingslashit(REGLOG_URL . 'assets'));
 include_once REGLOG_DIR . 'class/Reglog_Auth_Form.php';
 include_once REGLOG_DIR . 'class/Reglog_User_Admin.php';
 include_once REGLOG_DIR . 'class/Reglog_User_Export.php';
+include_once REGLOG_DIR . 'class/Reglog_Admin_Settings.php';
+include_once REGLOG_DIR . 'class/Reglog_Google_Auth.php';

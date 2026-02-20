@@ -169,6 +169,7 @@
 
 #reglog-reset-password-form button:hover {
     background-color: #3a7bc8;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px !important;
 }
 
 #reglog-reset-password-form input::placeholder {
@@ -185,6 +186,37 @@
     font: size 14px !important;
     font-weight: 500;
     font-family: 'YekanBakh', 'roboto';
-  
-  
+}
+
+.reglog-google-auth{
+    margin-top: 10px;
+    
+}
+
+.reglog-google-login-button,
+.reglog-google-register-button{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    font-family: 'YekanBakh','roboto';
+    font-weight: 500;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.reglog-google-login-button:hover,
+.reglog-google-register-button:hover{
+    background-color: #000000;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+}
+
+.reglog-google-icon{
+    width: 20px;
+    height: 20px;
+    display: inline-block;
 }
