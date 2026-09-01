@@ -45,6 +45,29 @@
     background-color: #3a7bc8;
 }
 
+.phone-verification-group {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+}
+
+.phone-verification-group input {
+    flex: 1;
+}
+
+.send-otp-btn {
+    width: auto !important;
+    padding: 8px 15px !important;
+    font-size: 12px !important;
+    white-space: nowrap;
+    background-color: #28a745 !important;
+}
+
+.send-otp-btn:hover {
+    background-color: #218838 !important;
+}
+
 #reglog-login-form input::placeholder {
     color: #999;
 }

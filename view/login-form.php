@@ -1,9 +1,16 @@
+<?php
+$otp_enabled = class_exists('Reglog_Auth_Form') ? Reglog_Auth_Form::is_otp_enabled() : true;
+?>
 <div id="reglog-login-container" style="direction:ltr;max-width:400px;margin:auto;">
-    <!-- Login Form -->
-    <!-- <h3>Login</h3> -->
     <form id="reglog-login-form">
-        <input type="text" name="login_email_phone" placeholder="Email or mobile phone" required><br><br>
-        <input type="password" name="login_password" placeholder="Password" required><br><br>
+        <div class="phone-verification-group">
+            <input type="text" name="login_email_phone" id="login_email_phone" placeholder="Email or mobile phone" required>
+            <button type="button" id="send-login-otp" class="send-otp-btn" style="display:none;<?php echo !$otp_enabled ? 'display:none !important;' : ''; ?>">Send Code</button>
+        </div><br>
+        <div id="login-otp-group" style="display:none;">
+            <input type="text" name="login_otp" placeholder="Verification Code"><br><br>
+        </div>
+        <input type="password" name="login_password" id="login_password" placeholder="Password"><br><br>
         <button type="submit">Log in</button>
         <?php if ( class_exists('Reglog_Google_Auth') && Reglog_Google_Auth::is_enabled() ) : ?>
             <?php echo Reglog_Google_Auth::render_login_button(); ?>
@@ -11,9 +18,7 @@
         <p><a href="#" id="reset-password-link">Reset password</a></p>
     </form>
 
-    <!-- Reset Password Form (Hidden by default) -->
     <div id="reset-password-container" style="display:none;">
-        <!-- <h3>Reset password</h3> -->
         <form id="reglog-reset-password-form">
             <input type="text" name="reset_username" placeholder="Email or mobile phone" required><br><br>
             <input type="password" name="new_password" placeholder="New password" required minlength="6"><br><br>

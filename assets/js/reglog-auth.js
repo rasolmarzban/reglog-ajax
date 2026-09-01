@@ -11,7 +11,8 @@ jQuery(document).ready(function ($) {
     },
   });
 
-  // Login form AJAX
+  const OTP_ENABLED = (typeof reglog_ajax !== 'undefined' && reglog_ajax.otp_enabled === true) || (typeof reglog_ajax === 'undefined');
+
   $("#reglog-login-form").on("submit", function (e) {
     e.preventDefault();
     let formData = $(this).serialize() + "&action=reglog_login";
@@ -22,7 +23,9 @@ jQuery(document).ready(function ($) {
           icon: "success",
           title: response.data.message,
         });
-        window.location.href = response.data.redirect;
+        if (response.data.redirect) {
+          window.location.href = response.data.redirect;
+        }
       } else {
         Toast.fire({
           icon: "error",
@@ -32,7 +35,6 @@ jQuery(document).ready(function ($) {
     });
   });
 
-  // Register form AJAX
   $("#reglog-register-form").on("submit", function (e) {
     e.preventDefault();
     let formData = $(this).serialize() + "&action=reglog_register";
@@ -43,7 +45,9 @@ jQuery(document).ready(function ($) {
           icon: "success",
           title: response.data.message,
         });
-        window.location.href = response.data.redirect;
+        if (response.data.redirect) {
+          window.location.href = response.data.redirect;
+        }
       } else {
         Toast.fire({
           icon: "error",
@@ -53,21 +57,123 @@ jQuery(document).ready(function ($) {
     });
   });
 
-  // Show reset password form
   $("#reset-password-link").click(function (e) {
     e.preventDefault();
     $("#reglog-login-form").hide();
     $("#reset-password-container").show();
   });
 
-  // Back to login form
   $("#back-to-login-link").click(function (e) {
     e.preventDefault();
     $("#reset-password-container").hide();
     $("#reglog-login-form").show();
   });
 
-  // Handle reset password form submission
+  $("#send-reg-otp").click(function() {
+    let phone = $("#reg_phone").val();
+    if (!phone || !/^\d{10,15}$/.test(phone)) {
+        Toast.fire({ icon: 'error', title: 'Please enter a valid phone number' });
+        return;
+    }
+
+    if (!OTP_ENABLED) {
+        $("#reg-otp-group").hide();
+        Toast.fire({ icon: 'success', title: 'Phone number verified (OTP disabled)' });
+        return;
+    }
+
+    let btn = $(this);
+    btn.prop('disabled', true).text('Sending...');
+
+    $.post(customAuth.ajax_url, { action: 'reglog_send_otp', phone: phone }, function(response) {
+        if (response.success) {
+            if (response.data && response.data.otp_disabled) {
+                $("#reg-otp-group").hide();
+                Toast.fire({ icon: 'success', title: response.data.message });
+                btn.prop('disabled', false).text('Send Code');
+            } else {
+                Toast.fire({ icon: 'success', title: response.data.message });
+                $("#reg-otp-group").show();
+                startTimer(btn, 60);
+            }
+        } else {
+            Toast.fire({ icon: 'error', title: response.data.message });
+            btn.prop('disabled', false).text('Send Code');
+        }
+    }).fail(function() {
+        Toast.fire({ icon: 'error', title: 'Connection error' });
+        btn.prop('disabled', false).text('Send Code');
+    });
+  });
+
+  $("#send-login-otp").click(function() {
+    let phone = $("#login_email_phone").val();
+    if (!phone || !/^\d{10,15}$/.test(phone)) {
+        Toast.fire({ icon: 'error', title: 'Please enter a valid phone number' });
+        return;
+    }
+
+    if (!OTP_ENABLED) {
+        $("#login-otp-group").hide();
+        $("#login_password").show();
+        Toast.fire({ icon: 'success', title: 'Please enter your password to login' });
+        return;
+    }
+
+    let btn = $(this);
+    btn.prop('disabled', true).text('Sending...');
+
+    $.post(customAuth.ajax_url, { action: 'reglog_send_otp', phone: phone }, function(response) {
+        if (response.success) {
+            if (response.data && response.data.otp_disabled) {
+                $("#login-otp-group").hide();
+                $("#login_password").show();
+                Toast.fire({ icon: 'success', title: 'Please enter your password' });
+                btn.prop('disabled', false).text('Send Code');
+            } else {
+                Toast.fire({ icon: 'success', title: response.data.message });
+                $("#login-otp-group").show();
+                $("#login_password").hide();
+                startTimer(btn, 60);
+            }
+        } else {
+            Toast.fire({ icon: 'error', title: response.data.message });
+            btn.prop('disabled', false).text('Send Code');
+        }
+    }).fail(function() {
+        Toast.fire({ icon: 'error', title: 'Connection error' });
+        btn.prop('disabled', false).text('Send Code');
+    });
+  });
+
+  $("#login_email_phone").on('input', function() {
+    let val = $(this).val();
+    if (/^\d{10,15}$/.test(val)) {
+        if (OTP_ENABLED) {
+            $("#send-login-otp").show();
+        } else {
+            $("#send-login-otp").hide();
+            $("#login_password").show();
+        }
+    } else {
+        $("#send-login-otp").hide();
+        $("#login-otp-group").hide();
+        $("#login_password").show();
+    }
+  });
+
+  function startTimer(btn, seconds) {
+    let timer = seconds;
+    let interval = setInterval(function() {
+        btn.text('Resend in ' + timer + 's');
+        timer--;
+        if (timer < 0) {
+            clearInterval(interval);
+            btn.prop('disabled', false).text('Send Code');
+        }
+    }, 1000);
+  }
+
   $("#reglog-reset-password-form").submit(function (e) {
     e.preventDefault();
 
@@ -75,7 +181,6 @@ jQuery(document).ready(function ($) {
     var confirmPassword = $('input[name="confirm_password"]').val();
     var username = $('input[name="reset_username"]').val();
 
-    // Validate passwords match
     if (newPassword !== confirmPassword) {
       Toast.fire({
         icon: "error",
@@ -84,7 +189,6 @@ jQuery(document).ready(function ($) {
       return;
     }
 
-    // Validate password length
     if (newPassword.length < 6) {
       Toast.fire({
         icon: "error",
@@ -117,7 +221,6 @@ jQuery(document).ready(function ($) {
             title: response.data.message,
           });
           $("#reglog-reset-password-form")[0].reset();
-          // Redirect to login after 2 seconds
           setTimeout(function() {
             $("#reset-password-container").hide();
             $("#reglog-login-form").show();
@@ -137,4 +240,9 @@ jQuery(document).ready(function ($) {
       },
     });
   });
+
+  if (!OTP_ENABLED) {
+    $("#reg-otp-group, #login-otp-group").hide();
+    $("#send-reg-otp, #send-login-otp").hide();
+  }
 });
