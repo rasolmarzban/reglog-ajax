@@ -60,15 +60,15 @@ class Reglog_Admin_Settings
         ob_start();
 ?>
         jQuery(document).ready(function($) {
-            function toggleGatewayFields() {
-                var selected = $('#reglog_sms_gateway').val();
-                $('.reglog-gateway-fields').hide();
-                $('.reglog-gateway-' + selected).show();
-            }
-            toggleGatewayFields();
-            $(document).on('change', '#reglog_sms_gateway', toggleGatewayFields);
+        function toggleGatewayFields() {
+        var selected = $('#reglog_sms_gateway').val();
+        $('.reglog-gateway-fields').hide();
+        $('.reglog-gateway-' + selected).show();
+        }
+        toggleGatewayFields();
+        $(document).on('change', '#reglog_sms_gateway', toggleGatewayFields);
         });
-<?php
+    <?php
         return ob_get_clean();
     }
 
@@ -91,6 +91,9 @@ class Reglog_Admin_Settings
         register_setting('reglog_settings_group', 'reglog_farazsms_api_key');
 
         register_setting('reglog_settings_group', 'reglog_billing_phone_enabled');
+        register_setting('reglog_settings_group', 'reglog_profile_phone_enabled');
+        register_setting('reglog_settings_group', 'reglog_persian_mode_enabled');
+        register_setting('reglog_settings_group', 'reglog_phone_required');
 
         add_settings_section(
             'reglog_google_section',
@@ -109,6 +112,20 @@ class Reglog_Admin_Settings
         add_settings_section(
             'reglog_billing_section',
             'Billing form settings',
+            '__return_null',
+            'reglog-settings'
+        );
+
+        add_settings_section(
+            'reglog_profile_section',
+            'Profile / Edit Account settings',
+            '__return_null',
+            'reglog-settings'
+        );
+
+        add_settings_section(
+            'reglog_general_section',
+            'General settings (زبان و الزام‌آوری فیلدها)',
             '__return_null',
             'reglog-settings'
         );
@@ -208,13 +225,36 @@ class Reglog_Admin_Settings
             'reglog-settings',
             'reglog_billing_section'
         );
+
+        add_settings_field(
+            'reglog_profile_phone_enabled',
+            'نمایش شماره موبایل ثبت‌نام در ویرایش حساب کاربری',
+            array($this, 'field_profile_phone_enabled'),
+            'reglog-settings',
+            'reglog_profile_section'
+        );
+
+        add_settings_field(
+            'reglog_phone_required',
+            'الزامی بودن شماره موبایل در ثبت‌نام',
+            array($this, 'field_phone_required'),
+            'reglog-settings',
+            'reglog_general_section'
+        );
+        add_settings_field(
+            'reglog_persian_mode_enabled',
+            'حالت فارسی / راست‌چین (RTL)',
+            array($this, 'field_persian_mode_enabled'),
+            'reglog-settings',
+            'reglog_general_section'
+        );
     }
 
     public function field_sms_gateway()
     {
         $value = get_option('reglog_sms_gateway', 'mobipace');
         $gateways = Reglog_Sms_Gateway_Factory::get_gateway_labels();
-?>
+    ?>
         <select name="reglog_sms_gateway" id="reglog_sms_gateway">
             <?php foreach ($gateways as $key => $label) : ?>
                 <option value="<?php echo esc_attr($key); ?>" <?php selected($value, $key); ?>>
@@ -229,7 +269,7 @@ class Reglog_Admin_Settings
     public function field_otp_enabled()
     {
         $value = get_option('reglog_otp_enabled', 'enabled');
-?>
+    ?>
         <select name="reglog_otp_enabled" id="reglog_otp_enabled">
             <option value="enabled" <?php selected($value, 'enabled'); ?>>فعال (کد تایید ارسال می‌شود)</option>
             <option value="disabled" <?php selected($value, 'disabled'); ?>>غیرفعال (ثبت نام بدون کد تایید)</option>
@@ -241,7 +281,7 @@ class Reglog_Admin_Settings
     public function field_billing_phone_enabled()
     {
         $value = get_option('reglog_billing_phone_enabled', 'disabled');
-?>
+    ?>
         <label for="reglog_billing_phone_enabled">
             <input type="checkbox" name="reglog_billing_phone_enabled" id="reglog_billing_phone_enabled" value="enabled" <?php checked($value, 'enabled'); ?>>
             فعال سازی افزودن شماره موبایل کاربر به فرم صورتحساب
@@ -255,10 +295,65 @@ class Reglog_Admin_Settings
     <?php
     }
 
+    public function field_profile_phone_enabled()
+    {
+        $value = get_option('reglog_profile_phone_enabled', 'disabled');
+    ?>
+        <label for="reglog_profile_phone_enabled">
+            <input type="checkbox" name="reglog_profile_phone_enabled" id="reglog_profile_phone_enabled" value="enabled" <?php checked($value, 'enabled'); ?>>
+            فعال سازی نمایش و ویرایش شماره موبایل ثبت‌نام در صفحات ویرایش حساب کاربری
+        </label>
+        <p class="description">
+            با فعال کردن این گزینه، فیلد «شماره موبایل ثبت‌نام» در صفحات زیر افزوده می‌شود و کاربر می‌تواند شماره موبایل خود را مشاهده و ویرایش کند:<br>
+            - صفحه ویرایش پروفایل در پنل مدیریت وردپرس (User Profile)<br>
+            - صفحه ویرایش اطلاعات حساب کاربری در ووکامرس (My Account → Edit Account)<br>
+            - افزودن کاربر جدید و ویرایش کاربر در پنل ادمین توسط مدیر
+        </p>
+    <?php
+    }
+
+    public function field_phone_required()
+    {
+        $value = get_option('reglog_phone_required', 'disabled');
+    ?>
+        <label for="reglog_phone_required">
+            <input type="checkbox" name="reglog_phone_required" id="reglog_phone_required" value="enabled" <?php checked($value, 'enabled'); ?>>
+            فعال سازی الزامی بودن شماره موبایل در فرم ثبت‌نام
+        </label>
+        <p class="description">
+            در صورت فعال بودن، کاربران حتما باید در فرم ثبت‌نام شماره موبایل را وارد کنند (فیلد شماره موبایل دیگر اختیاری نیست).
+        </p>
+    <?php
+    }
+
+    public function field_persian_mode_enabled()
+    {
+        $value = get_option('reglog_persian_mode_enabled', 'disabled');
+    ?>
+        <label for="reglog_persian_mode_enabled">
+            <input type="checkbox" name="reglog_persian_mode_enabled" id="reglog_persian_mode_enabled" value="enabled" <?php checked($value, 'enabled'); ?>>
+            فعال سازی حالت فارسی و راست‌چین (RTL) برای همه فرم‌ها
+        </label>
+        <p class="description">
+            با فعال کردن این گزینه، همه فرم‌های ورود، ثبت‌نام و بازیابی رمز عبور به فارسی ترجمه شده و با چیدمان راست‌چین (RTL) نمایش داده می‌شوند.
+        </p>
+    <?php
+    }
+
+    public static function is_persian_mode()
+    {
+        return 'enabled' === get_option('reglog_persian_mode_enabled', 'disabled');
+    }
+
+    public static function is_phone_required()
+    {
+        return 'enabled' === get_option('reglog_phone_required', 'disabled');
+    }
+
     public function field_sms_username()
     {
         $value = get_option('reglog_sms_username', '');
-?>
+    ?>
         <div class="reglog-gateway-fields reglog-gateway-mobipace">
             <input type="text" name="reglog_sms_username" id="reglog_sms_username" value="<?php echo esc_attr($value); ?>" class="regular-text" />
         </div>
@@ -288,7 +383,7 @@ class Reglog_Admin_Settings
     public function field_farazsms_username()
     {
         $value = get_option('reglog_farazsms_username', '');
-?>
+    ?>
         <div class="reglog-gateway-fields reglog-gateway-farazsms" style="display:none;">
             <input type="text" name="reglog_farazsms_username" id="reglog_farazsms_username" value="<?php echo esc_attr($value); ?>" class="regular-text" />
         </div>
@@ -407,10 +502,14 @@ class Reglog_Admin_Settings
             <h1>SMS Test & Balance</h1>
 
             <?php if ($sent_message) : ?>
-                <div class="updated"><p><?php echo esc_html($sent_message); ?></p></div>
+                <div class="updated">
+                    <p><?php echo esc_html($sent_message); ?></p>
+                </div>
             <?php endif; ?>
             <?php if ($error_message) : ?>
-                <div class="error"><p><?php echo esc_html($error_message); ?></p></div>
+                <div class="error">
+                    <p><?php echo esc_html($error_message); ?></p>
+                </div>
             <?php endif; ?>
 
             <div class="card">
